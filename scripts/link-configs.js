@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url"
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const home = process.env.HOME
 
-const IDE_LINK_FILES = ["settings.json", "keybindings.json"]
+const IDE_LINK_FILES = ["settings.json", "keybindings.json", "tasks.json"]
 
 const CONFIGS = {
   vscode: {

@@ -165,5 +165,16 @@
     "key": "ctrl+shift+tab",
     "command": "-workbench.action.quickOpenNavigatePreviousInEditorPicker",
     "when": "inEditorsPicker && inQuickOpen"
+  },
+  {
+    "key": "cmd+k o",
+    "command": "-workbench.action.copyEditorToNewWindow",
+    "when": "activeEditor"
+  },
+  {
+    "key": "cmd+k o",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Open with Default App",
+    "when": "resourceScheme == file"
   }
 ]
