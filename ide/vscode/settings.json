@@ -14,6 +14,8 @@
   "workbench.editor.showTabs": "single",
   "workbench.secondarySideBar.defaultVisibility": "hidden",
   "workbench.experimental.modernUI": true,
+  "workbench.layoutControl.enabled": false,
+  "workbench.browser.showInTitleBar": false,
   "terminal.integrated.fontSize": 14,
   "terminal.integrated.suggest.enabled": false,
   "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font', Monaco, 'Courier New', monospace",
@@ -88,6 +90,7 @@
     }
   ],
   "gitlens.rebaseEditor.openOnPausedRebase": false,
+  "gitlens.views.commitDetails.files.layout": "tree",
   "json.schemaDownload.trustedDomains": {
     "https://developer.microsoft.com/json-schemas/": true,
     "https://docs.renovatebot.com": true,
@@ -101,5 +104,7 @@
   "playwright.env": {
     "E2E_API_ENDPOINT": "https://dev-be-his.southmax.com"
   },
-  "cSpell.userWords": ["Worklist"]
+  "cSpell.userWords": ["Worklist"],
+  "chat.titleBar.signIn.enabled": false,
+  "chat.titleBar.openInAgentsWindow.enabled": false
 }
