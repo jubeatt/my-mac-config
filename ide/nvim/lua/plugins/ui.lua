@@ -9,6 +9,7 @@ local no_bold = { a = { gui = "" } }
 
 require("catppuccin").setup({
   flavour = "mocha",
+  transparent_background = true,
   integrations = {
     lualine = {
       all = {
