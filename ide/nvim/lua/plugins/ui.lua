@@ -6,6 +6,7 @@ vim.pack.add({
 })
 
 local no_bold = { a = { gui = "" } }
+local blend = require("catppuccin.utils.colors").blend
 
 require("catppuccin").setup({
   flavour = "mocha",
@@ -26,6 +27,9 @@ require("catppuccin").setup({
   custom_highlights = function(colors)
     return {
       ModeMsg = { style = {} },
+      CursorLine = { bg = blend(colors.lavender, colors.base, 0.22) },
+      CursorLineNr = { fg = colors.lavender },
+      LineNr = { fg = colors.overlay1 },
       NvimTreeGitDirty = { fg = colors.green },
       NvimTreeGitStaged = { fg = colors.green },
       NvimTreeGitNew = { fg = colors.green },
