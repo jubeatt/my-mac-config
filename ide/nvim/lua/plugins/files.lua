@@ -13,7 +13,7 @@ require("nvim-tree").setup({
   end,
   filters = { git_ignored = false },
   update_focused_file = { enable = true },
-  view = { width = { min = 30, max = "50%" } },
+  view = { width = { min = 30, max = "24%" } },
   -- `D` moves to the macOS Trash; the default `gio trash` isn't installed.
   trash = { cmd = "trash" },
   renderer = {
