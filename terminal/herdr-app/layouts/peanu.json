@@ -6,128 +6,6 @@
   },
   "type": "row",
   "options": {
-    "pane_gaps": {
-      "kind": "choice",
-      "label": "Pane gaps",
-      "description": "Space between split panes.",
-      "default": "off",
-      "choices": [
-        {
-          "value": "off",
-          "label": "Off"
-        },
-        {
-          "value": "4",
-          "label": "4"
-        },
-        {
-          "value": "8",
-          "label": "8"
-        },
-        {
-          "value": "12",
-          "label": "12"
-        }
-      ],
-      "set": {
-        "4": {
-          "sheet": {
-            "background": "chrome",
-            "corners": null,
-            "gap": 4,
-            "divider": null
-          },
-          "main": {
-            "background": "chrome",
-            "content": {
-              "pane": {
-                "gap": 4,
-                "border": {
-                  "width": 1,
-                  "color": "border"
-                },
-                "corners": {
-                  "radii": [10, 10, 10, 10],
-                  "outside": "chrome"
-                }
-              }
-            }
-          },
-          "panel": {
-            "background": "background",
-            "corners": {
-              "radii": [10, 10, 10, 10],
-              "outside": "chrome"
-            },
-            "padding": 0
-          }
-        },
-        "8": {
-          "sheet": {
-            "background": "chrome",
-            "corners": null,
-            "gap": 8,
-            "divider": null
-          },
-          "main": {
-            "background": "chrome",
-            "content": {
-              "pane": {
-                "gap": 8,
-                "border": {
-                  "width": 1,
-                  "color": "border"
-                },
-                "corners": {
-                  "radii": [10, 10, 10, 10],
-                  "outside": "chrome"
-                }
-              }
-            }
-          },
-          "panel": {
-            "background": "background",
-            "corners": {
-              "radii": [10, 10, 10, 10],
-              "outside": "chrome"
-            },
-            "padding": 0
-          }
-        },
-        "12": {
-          "sheet": {
-            "background": "chrome",
-            "corners": null,
-            "gap": 12,
-            "divider": null
-          },
-          "main": {
-            "background": "chrome",
-            "content": {
-              "pane": {
-                "gap": 12,
-                "border": {
-                  "width": 1,
-                  "color": "border"
-                },
-                "corners": {
-                  "radii": [10, 10, 10, 10],
-                  "outside": "chrome"
-                }
-              }
-            }
-          },
-          "panel": {
-            "background": "background",
-            "corners": {
-              "radii": [10, 10, 10, 10],
-              "outside": "chrome"
-            },
-            "padding": 0
-          }
-        }
-      }
-    },
     "sidebar_button": {
       "kind": "choice",
       "label": "Sidebar button",
@@ -180,7 +58,10 @@
   "preview": "mods/sheet-tabs/preview.svg",
   "titlebar": "none",
   "traffic_lights": [12, 16],
-  "background": "chrome",
+  "background": {
+    "image": "backgrounds/frost.jpg",
+    "fit": "cover"
+  },
   "terminal_padding": [6, 18],
   "children": [
     {
@@ -315,24 +196,18 @@
             {
               "id": "sheet",
               "type": "row",
-              "background": "background",
-              "corners": {
-                "radii": [10, 10, 10, 10],
-                "outside": "chrome"
-              },
               "children": [
                 {
                   "id": "main",
                   "type": "block",
-                  "background": "border",
                   "content": {
                     "tab": "active",
                     "pane": {
-                      "gap": 1,
-                      "background": "background",
+                      "gap": 8,
+                      "background": "#11111b33",
                       "border": {
                         "width": 1,
-                        "color": "background"
+                        "color": "border"
                       },
                       "focus": {
                         "width": 1,
@@ -347,7 +222,8 @@
                         },
                         "program_background": true,
                         "height": 32
-                      }
+                      },
+                      "radius": 10
                     }
                   }
                 },
@@ -396,13 +272,11 @@
                       ]
                     }
                   ],
-                  "padding": [1, 0]
+                  "padding": 0,
+                  "background": "#11111b66"
                 }
               ],
-              "divider": {
-                "width": 1,
-                "color": "border"
-              }
+              "gap": 8
             },
             {
               "id": "sheet-right-margin",
@@ -434,5 +308,7 @@
         "px": 0
       }
     }
-  ]
+  ],
+  "colors": {},
+  "terminal_opacity": 0
 }

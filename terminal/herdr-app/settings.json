@@ -10,10 +10,5 @@
   "terminal_scroll_speed": 0.1,
   "minimum_contrast": 1.0,
   "option_as_alt": "left",
-  "theme": "catppuccin-mocha",
-  "layouts": {
-    "peanu": {
-      "pane_gaps": "8"
-    }
-  }
+  "theme": "catppuccin-mocha"
 }
