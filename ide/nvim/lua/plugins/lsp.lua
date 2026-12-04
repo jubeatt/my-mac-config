@@ -88,6 +88,8 @@ vim.keymap.set("n", "<leader>cl", function()
 end, { desc = "Show attached LSP clients" })
 vim.keymap.set("n", "<leader>cL", "<cmd>checkhealth vim.lsp<cr>", { desc = "LSP health report" })
 
+local references_origin = ""
+
 local trouble = require("trouble")
 trouble.setup({
   focus = true,
@@ -108,7 +110,20 @@ trouble.setup({
     -- Keep the symbol gd / grr was invoked on; `r` still refreshes manually.
     -- gd / grr print their own one-line warning on no results.
     lsp_definitions = { auto_refresh = false, warn_no_results = false },
-    lsp_references = { auto_refresh = false, warn_no_results = false },
+    lsp_references = {
+      auto_refresh = false,
+      warn_no_results = false,
+      sort = { { buf = 0 }, "filename", "pos", "text" },
+      formatters = {
+        filename = function(ctx)
+          local filename = ctx.item.filename
+          return {
+            text = vim.fn.fnamemodify(filename, ":p:~:."),
+            hl = filename == references_origin and "Special" or nil,
+          }
+        end,
+      },
+    },
   },
 })
 
@@ -144,6 +159,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         trouble.close("lsp_references")
         return
       end
+      references_origin = vim.fs.normalize(vim.api.nvim_buf_get_name(0))
       local view = trouble_lsp("lsp_references", "No references found")
       if view then
         -- Trouble forces foldlevel=99 on its window; level 1 keeps the "References" header open but folds each file.
