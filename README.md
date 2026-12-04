@@ -127,7 +127,7 @@ bbd
 - desktop-notifications mod 沒有授權條款，不收進 repo，由 `setup.sh` 從 [benjaminsicard/herdr-mods](https://github.com/benjaminsicard/herdr-mods) 下載安裝。通知走 `terminal-notifier`。
 - `mods/todo/` 是自己維護的待辦面板，源自 [Lakris2407/herdr-mods](https://github.com/Lakris2407/herdr-mods/tree/main/queue) 的 Queue mod，不追上游更新。待辦和貼上的截圖分別存在 Herdr App 設定目錄下的 `todo.json` 和 `todo-files/`。
 - `mods/my-picker/` 從內建的 Go to picker（`cmd-p`）複製而來，拿掉「沒有 agent 的 space 摺疊進 earlier」的行為，每個 space 依 sidebar 順序列出全部 tab。內建 picker 更新時不會自動跟進，`mod.json` 的 `cloned_from` 記著複製時的版本。
-- `layouts/peanu.json` 的背景是 `backgrounds/frost.jpg`：從桌布輕微模糊、壓暗產生，不收進 repo。換桌布或新機器時重新產生：`magick <桌布> -resize 2400x2400^ -blur 0x5 -fill '#181825' -colorize 80% -quality 90 ~/.config/herdr-app/backgrounds/frost.jpg`。App 會快取同名圖片，覆寫後要重開 herdr-app 才會換上。
+- `layouts/peanu.json` 的背景是 `backgrounds/frost.jpg`：從桌布壓暗產生，不收進 repo。換桌布或新機器時重新產生：`magick <桌布> -resize 2400x2400^ -fill '#181825' -colorize 87% -quality 90 ~/.config/herdr-app/backgrounds/frost.jpg`。App 會快取同名圖片，覆寫後要重開 herdr-app 才會換上。
 - mod 目錄整個 symlink 進 App，App 每次會重寫的 `gpui-kit.d.ts` 由 `.gitignore` 排除；`jsconfig.json` 只在第一次產生，之後歸 repo 管。
 
 ## 手機遠端操作（Collie）
