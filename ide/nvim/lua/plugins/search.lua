@@ -12,6 +12,7 @@ fzf.setup({
     -- Parse file:line queries and jump to the requested line.
     line_query = true,
   },
+  oldfiles = { include_current_session = true },
   grep = {
     hidden = true,
     -- Unlike `files`, grep's default rg_opts doesn't exclude .git, so `--hidden` would search it.
