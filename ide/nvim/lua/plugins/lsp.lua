@@ -16,6 +16,76 @@ vim.diagnostic.config({
   },
 })
 
+local function is_valid_utf8(text)
+  local i, n = 1, #text
+  while i <= n do
+    local byte = text:byte(i)
+    local len = (byte < 0x80 and 1) or (byte >= 0xC2 and byte < 0xE0 and 2) or (byte >= 0xE0 and byte < 0xF0 and 3)
+      or (byte >= 0xF0 and byte < 0xF5 and 4)
+    if not len or i + len - 1 > n then
+      return false
+    end
+    for j = i + 1, i + len - 1 do
+      local continuation = text:byte(j)
+      if continuation < 0x80 or continuation > 0xBF then
+        return false
+      end
+    end
+    i = i + len
+  end
+  return true
+end
+
+local invalid_utf8_log = vim.fs.joinpath(vim.fn.stdpath("log"), "invalid-utf8.log")
+
+local function report_invalid_utf8(bufnr, lnum, line)
+  local entry = string.format(
+    "[%s] %s:%d mode=%s line=%s",
+    os.date("%Y-%m-%d %H:%M:%S"),
+    vim.api.nvim_buf_get_name(bufnr),
+    lnum,
+    vim.api.nvim_get_mode().mode,
+    line:gsub("[\128-\255]", function(byte)
+      return string.format("\\x%02X", byte:byte())
+    end)
+  )
+  local file = io.open(invalid_utf8_log, "a")
+  if file then
+    file:write(entry, "\n")
+    file:close()
+  end
+  vim.notify("Invalid UTF-8 in buffer, logged to " .. invalid_utf8_log, vim.log.levels.WARN)
+end
+
+local guarded_buffers = {}
+
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = vim.api.nvim_create_augroup("invalid-utf8-guard", { clear = true }),
+  callback = function(ev)
+    if guarded_buffers[ev.buf] then
+      return
+    end
+    guarded_buffers[ev.buf] = true
+    vim.api.nvim_buf_attach(ev.buf, false, {
+      on_lines = function(_, bufnr, _, first, _, new_last)
+        for index, line in ipairs(vim.api.nvim_buf_get_lines(bufnr, first, new_last, false)) do
+          if line:find("[\128-\255]") and not is_valid_utf8(line) then
+            local lnum = first + index
+            -- on_lines runs under textlock, so notifying and file I/O must wait.
+            vim.schedule(function()
+              report_invalid_utf8(bufnr, lnum, line)
+            end)
+            return
+          end
+        end
+      end,
+      on_detach = function(_, bufnr)
+        guarded_buffers[bufnr] = nil
+      end,
+    })
+  end,
+})
+
 require("lazydev").setup()
 
 require("mason").setup()
