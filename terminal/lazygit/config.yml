@@ -1,6 +1,8 @@
 gui:
   language: "en"
   useHunkModeInDiffView: true
+  # detailed (picked by auto in herdr-app) draws Nerd Fonts v2 codepoints that v3 fonts lack.
+  commitGraphStyle: classic
   theme:
     selectedLineBgColor:
       - "#444444"
