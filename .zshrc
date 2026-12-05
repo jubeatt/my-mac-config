@@ -10,6 +10,13 @@ if [[ -f "$local_env_file" ]]; then
     set +a
 fi
 
+# herdr-app hardcodes TERM=xterm-256color, whose macOS terminfo lacks smxx (strikethrough) and Smulx (undercurl).
+ghostty_terminfo="/Applications/Ghostty.app/Contents/Resources/terminfo"
+if [[ -n $HC_TERMINAL_ID && $TERM == xterm-256color && -d $ghostty_terminfo ]]; then
+    export TERMINFO_DIRS="$ghostty_terminfo:"
+    export TERM=xterm-ghostty
+fi
+
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
