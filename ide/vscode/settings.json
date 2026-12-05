@@ -30,6 +30,7 @@
   "editor.formatOnSave": true,
   "editor.letterSpacing": 1,
   "editor.suggest.showStatusBar": true,
+  "editor.textMateWebAssembly": true,
   "[javascript][javascriptreact][typescript][typescriptreact][vue][svelte][astro]": {
     "editor.codeActionsOnSave": {
       "source.fixAll.oxc": "never"
@@ -57,6 +58,7 @@
   },
   "liveServer.settings.donotShowInfoMsg": true,
   "diffEditor.ignoreTrimWhitespace": true,
+  "diffEditor.diffAlgorithm": "advanced-wasm",
   "todohighlight.keywords": [
     {
       "text": "TODO:",
