@@ -7,6 +7,7 @@ vim.pack.add({
 
 local no_bold = { a = { gui = "" } }
 local blend = require("catppuccin.utils.colors").blend
+local palette = require("catppuccin.palettes").get_palette("mocha")
 
 require("catppuccin").setup({
   flavour = "mocha",
@@ -62,7 +63,14 @@ require("lualine").setup({
     lualine_x = { { "filename", path = 1 } },
   },
   tabline = {
-    lualine_a = { { "buffers", symbols = { alternate_file = "" } } },
+    lualine_a = {
+      {
+        "buffers",
+        symbols = { alternate_file = "" },
+        -- Separators take their color from the neighbouring bg, which transparent_background leaves empty.
+        buffers_color = { inactive = { fg = palette.blue, bg = palette.surface0 } },
+      },
+    },
     lualine_z = {
       {
         "tabs",
