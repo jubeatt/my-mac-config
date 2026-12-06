@@ -36,7 +36,7 @@ require("gitsigns").setup({
 
 require("codediff").setup({
   keymaps = {
-    view = { toggle_explorer = "<leader>e" },
+    view = { toggle_explorer = "<leader>e", close_on_open_in_prev_tab = true },
   },
 })
 vim.keymap.set("n", "<leader>gd", "<cmd>CodeDiff --inline<cr>", { desc = "Open git diff view" })
