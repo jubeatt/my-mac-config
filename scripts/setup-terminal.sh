@@ -44,3 +44,15 @@ else
   defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
   echo "  → Restart iTerm2 to apply settings"
 fi
+
+# -- xterm-ghostty terminfo --
+# zsh caches terminfo search paths at startup, so .zshrc can only switch TERM to entries under ~/.terminfo.
+GHOSTTY_TERMINFO="/Applications/Ghostty.app/Contents/Resources/terminfo"
+if [ -f "$HOME/.terminfo/78/xterm-ghostty" ]; then
+  echo "✓ xterm-ghostty terminfo already installed"
+elif [ -d "$GHOSTTY_TERMINFO" ]; then
+  echo "Installing xterm-ghostty terminfo..."
+  TERMINFO_DIRS="$GHOSTTY_TERMINFO" infocmp -x xterm-ghostty | tic -x -o "$HOME/.terminfo" - 2>/dev/null
+else
+  echo "⚠ Ghostty not found, skipping xterm-ghostty terminfo"
+fi

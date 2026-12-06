@@ -11,9 +11,8 @@ if [[ -f "$local_env_file" ]]; then
 fi
 
 # herdr-app hardcodes TERM=xterm-256color, whose macOS terminfo lacks smxx (strikethrough) and Smulx (undercurl).
-ghostty_terminfo="/Applications/Ghostty.app/Contents/Resources/terminfo"
-if [[ -n $HC_TERMINAL_ID && $TERM == xterm-256color && -d $ghostty_terminfo ]]; then
-    export TERMINFO_DIRS="$ghostty_terminfo:"
+# The entry must live in ~/.terminfo (see scripts/setup-terminal.sh): TERMINFO_DIRS set here is ignored by the running shell.
+if [[ -n $HC_TERMINAL_ID && $TERM == xterm-256color && -f ~/.terminfo/78/xterm-ghostty ]]; then
     export TERM=xterm-ghostty
 fi
 
