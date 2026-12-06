@@ -6,6 +6,18 @@ vim.keymap.set({ "n", "x" }, "<C-z>", "<Nop>", { desc = "Disable suspend" })
 -- Exiting merges jumps back from the project's ShaDa file, so overwrite it right away.
 vim.keymap.set("n", "<leader>j", "<cmd>clearjumps | wshada!<cr>", { desc = "Clear jumplist" })
 
+local function clear_recent_files()
+  vim.cmd("wshada!")
+  vim.v.oldfiles = {}
+end
+
+vim.api.nvim_create_user_command("ClearRecentFiles", clear_recent_files, { desc = "Clear recent files" })
+vim.keymap.set("n", "<leader>fc", function()
+  if vim.fn.confirm("Clear all recent files?", "&Yes\n&No", 2) == 1 then
+    clear_recent_files()
+  end
+end, { desc = "Clear recent files" })
+
 vim.keymap.set("n", "<leader>fp", function()
   vim.fn.setreg("+", vim.fn.expand("%:."))
 end, { desc = "Copy relative path" })
