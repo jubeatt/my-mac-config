@@ -34,7 +34,11 @@ require("gitsigns").setup({
   end,
 })
 
-require("codediff").setup()
+require("codediff").setup({
+  keymaps = {
+    view = { toggle_explorer = "<leader>e" },
+  },
+})
 vim.keymap.set("n", "<leader>gd", "<cmd>CodeDiff --inline<cr>", { desc = "Open git diff view" })
 vim.keymap.set("n", "<leader>gh", "<cmd>CodeDiff history %<cr>", { desc = "Current file git history" })
 vim.keymap.set("n", "<leader>gH", "<cmd>CodeDiff history<cr>", { desc = "Repository git history" })
