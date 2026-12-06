@@ -1,6 +1,6 @@
 vim.pack.add({
   "https://github.com/lewis6991/gitsigns.nvim",
-  "https://github.com/sindrets/diffview.nvim",
+  "https://github.com/esmuellert/codediff.nvim",
 })
 
 require("gitsigns").setup({
@@ -34,32 +34,7 @@ require("gitsigns").setup({
   end,
 })
 
-local diffview_actions = require("diffview.actions")
-local function diffview_goto_file_and_close()
-  local diffview_lib = require("diffview.lib")
-  local view = diffview_lib.get_current_view()
-  diffview_actions.goto_file_edit()
-  if view and not view:is_cur_tabpage() then
-    view:close()
-    diffview_lib.dispose_view(view)
-  end
-end
--- Shared by every view; diffview copies keymaps on setup, so one table is enough.
-local diffview_keymaps = {
-  { "n", "<leader>e", diffview_actions.toggle_files, { desc = "Toggle file panel" } },
-  { "n", "<leader>go", diffview_goto_file_and_close, { desc = "Open file and close diff view" } },
-  ["<leader>b"] = false,
-}
-require("diffview").setup({
-  -- Show removed lines in red on the old side instead of DiffAdd green.
-  enhanced_diff_hl = true,
-  keymaps = {
-    view = diffview_keymaps,
-    file_panel = diffview_keymaps,
-    file_history_panel = diffview_keymaps,
-  },
-})
-vim.keymap.set("n", "<leader>gd", "<cmd>DiffviewOpen<cr>", { desc = "Open git diff view" })
-vim.keymap.set("n", "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", { desc = "Current file git history" })
-vim.keymap.set("n", "<leader>gH", "<cmd>DiffviewFileHistory<cr>", { desc = "Repository git history" })
-vim.keymap.set("n", "<leader>gq", "<cmd>DiffviewClose<cr>", { desc = "Close git diff view" })
+require("codediff").setup()
+vim.keymap.set("n", "<leader>gd", "<cmd>CodeDiff --inline<cr>", { desc = "Open git diff view" })
+vim.keymap.set("n", "<leader>gh", "<cmd>CodeDiff history %<cr>", { desc = "Current file git history" })
+vim.keymap.set("n", "<leader>gH", "<cmd>CodeDiff history<cr>", { desc = "Repository git history" })
