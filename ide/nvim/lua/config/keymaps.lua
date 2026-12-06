@@ -3,9 +3,6 @@ vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highl
 
 vim.keymap.set({ "n", "x" }, "<C-z>", "<Nop>", { desc = "Disable suspend" })
 
--- Exiting merges jumps back from the project's ShaDa file, so overwrite it right away.
-vim.keymap.set("n", "<leader>j", "<cmd>clearjumps | wshada!<cr>", { desc = "Clear jumplist" })
-
 local function clear_recent_files()
   vim.cmd("wshada!")
   vim.v.oldfiles = {}
