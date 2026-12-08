@@ -8,6 +8,8 @@ vim.g["test#custom_strategies"] = {
   end,
 }
 vim.g["test#strategy"] = "toggleterm_test"
+-- Backend repos commit mvnw without the executable bit, so `./mvnw` fails.
+vim.g["test#java#maventest#executable"] = "sh mvnw"
 -- Playwright claims every *.test / *.spec file once @playwright/test is in
 -- package.json, so limit it to e2e/ or playwright/ folders and leave the rest to Vitest / Jest.
 vim.g["test#javascript#playwright#file_pattern"] = [[\v(^|/)(e2e|playwright)/.*(spec|test)\.(js|jsx|ts|tsx)$]]

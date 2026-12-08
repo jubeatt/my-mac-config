@@ -238,6 +238,9 @@ gi() { curl -sL "https://www.toptal.com/developers/gitignore/api/$1" -o .gitigno
 # fnm (Node.js version manager)
 eval "$(fnm env --use-on-cd)"
 
+# Java projects target 21; without this macOS picks the newest installed JDK (25, kept for jdtls).
+export JAVA_HOME="$(/usr/libexec/java_home -v 21 2>/dev/null)"
+
 # for uv package
 export PATH="$HOME/.local/bin:$PATH"
 

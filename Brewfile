@@ -67,6 +67,7 @@ cask "dockdoor"
 cask "docker-desktop"
 # Per-application volume mixer, equalizer, and audio router
 cask "finetune"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
 # Git client
 cask "fork"
@@ -80,5 +81,9 @@ cask "hiddenbar"
 cask "mac-mouse-fix"
 # Mesh VPN based on WireGuard
 cask "tailscale-app"
+# JDK from the Eclipse Foundation (Adoptium)
+cask "temurin@21"
+# JDK from the Eclipse Foundation (Adoptium)
+cask "temurin@25"
 # Open-source code editor
 cask "visual-studio-code"

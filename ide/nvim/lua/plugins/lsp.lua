@@ -4,6 +4,8 @@ vim.pack.add({
   "https://github.com/mason-org/mason.nvim",
   "https://github.com/mason-org/mason-lspconfig.nvim",
   "https://github.com/folke/trouble.nvim",
+  "https://github.com/mfussenegger/nvim-jdtls",
+  "https://github.com/JavaHello/spring-boot.nvim",
 })
 
 vim.diagnostic.config({
@@ -89,10 +91,93 @@ vim.api.nvim_create_autocmd("LspAttach", {
 require("lazydev").setup()
 
 require("mason").setup()
--- Installed servers are enabled automatically.
+-- Installed servers are enabled automatically, except jdtls, which nvim-jdtls starts below.
 require("mason-lspconfig").setup({
-  ensure_installed = { "tailwindcss", "lua_ls", "jsonls", "cssls", "html", "pyright", "ruff", "bashls", "yamlls" },
+  ensure_installed = { "tailwindcss", "lua_ls", "jsonls", "cssls", "html", "pyright", "ruff", "bashls", "yamlls", "jdtls", "lemminx" },
+  automatic_enable = { exclude = { "jdtls" } },
 })
+
+-- jdtls's launcher accepts Java 21, but its bundled Eclipse plugins require 25.
+local java25_home = vim.trim(vim.fn.system({ "/usr/libexec/java_home", "-v", "25" }))
+
+-- mason-lspconfig doesn't know this package, so ensure_installed can't cover it.
+local mason_registry = require("mason-registry")
+if not mason_registry.is_installed("vscode-spring-boot-tools") then
+  mason_registry.refresh(function()
+    mason_registry.get_package("vscode-spring-boot-tools"):install():once("closed", vim.schedule_wrap(function()
+      vim.notify("Spring Boot LS installed, restart Neovim to enable it")
+    end))
+  end)
+end
+
+local jdtls_root_markers = {
+  { "mvnw", "gradlew", "settings.gradle", "settings.gradle.kts", ".git" },
+  { "build.xml", "pom.xml", "build.gradle", "build.gradle.kts" },
+}
+
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("jdtls-start", { clear = true }),
+  pattern = "java",
+  callback = function(ev)
+    local root_dir = vim.fs.root(ev.buf, jdtls_root_markers)
+    if not root_dir then
+      return
+    end
+    local data_dir = vim.fs.joinpath(vim.fn.stdpath("cache"), "jdtls/workspace", vim.fs.basename(root_dir))
+    local lombok = vim.fs.joinpath(vim.fn.stdpath("data"), "mason/share/jdtls/lombok.jar")
+    require("jdtls").start_or_attach({
+      cmd = { "jdtls", "-data", data_dir, "--jvm-arg=-javaagent:" .. lombok },
+      cmd_env = { JAVA_HOME = java25_home },
+      root_dir = root_dir,
+      init_options = { bundles = require("spring_boot").java_extensions() },
+      settings = {
+        java = {
+          -- The default "interactive" asks through a prompt Neovim never shows, so pom.xml changes were never applied.
+          configuration = { updateBuildConfiguration = "automatic" },
+          maven = { downloadSources = true },
+        },
+      },
+    }, nil, { bufnr = ev.buf })
+  end,
+})
+
+require("spring_boot").setup({
+  java_cmd = vim.fs.joinpath(java25_home, "bin/java"),
+  -- Otherwise the server starts an embedded web server and announces its port on every launch.
+  jvm_args = { "-Dspring.main.web-application-type=NONE" },
+})
+
+-- Like IntelliJ's Maven reload: fetch newer SNAPSHOTs, then have jdtls re-read the classpath.
+vim.api.nvim_create_user_command("JavaUpdateProject", function()
+  local bufnr = vim.api.nvim_get_current_buf()
+  local client = vim.lsp.get_clients({ bufnr = bufnr, name = "jdtls" })[1]
+  local root = vim.fs.root(bufnr, { "mvnw" })
+  if not client or not root then
+    vim.notify("JavaUpdateProject: no jdtls client or mvnw for this buffer", vim.log.levels.WARN)
+    return
+  end
+  vim.notify("Resolving Maven dependencies…")
+  -- Backend repos commit mvnw without the executable bit, so run it through sh.
+  vim.system(
+    { "sh", "mvnw", "-U", "-q", "dependency:resolve" },
+    { cwd = root, text = true },
+    vim.schedule_wrap(function(result)
+      if result.code ~= 0 then
+        local output = vim.trim(result.stdout .. result.stderr)
+        vim.notify("Maven dependency resolve failed:\n" .. output:sub(-2000), vim.log.levels.ERROR)
+        return
+      end
+      if not vim.api.nvim_buf_is_valid(bufnr) then
+        return
+      end
+      -- nvim-jdtls targets the current buffer, which may have changed while Maven ran.
+      vim.api.nvim_buf_call(bufnr, function()
+        require("jdtls").update_projects_config({ select_mode = "all" })
+      end)
+      vim.notify("Maven dependencies updated, jdtls is reloading the project")
+    end)
+  )
+end, { desc = "Update Maven dependencies and reload the jdtls project" })
 
 -- Pyright infers the Python version from `python3` on PATH (macOS ships 3.9) unless the
 -- project venv is active, so point it at the project's .venv when there is one.

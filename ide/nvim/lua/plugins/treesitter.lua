@@ -30,6 +30,9 @@ local parsers = {
   "lua",
   "bash",
   "python",
+  "java",
+  "xml",
+  "sql",
 }
 
 require("nvim-treesitter").install(parsers)
