@@ -85,6 +85,7 @@ const CONFIGS = {
       "layouts/peanu.json",
       "mods/todo",
       "mods/my-picker",
+      "mods/wallpaper",
     ],
   },
   claude: {

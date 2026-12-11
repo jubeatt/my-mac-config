@@ -119,7 +119,7 @@ bbd
 
 ## Herdr App
 
-`~/.config/herdr-app/` 的手寫設定透過 symlink 指向 repo，包括 `settings.json`、`keys.json`、`themes/catppuccin-mocha.json`、`layouts/peanu.json`，以及 `mods/todo/`、`mods/my-picker/` 兩個 mod 目錄。App 寫入這些設定時會沿著 symlink 寫回 repo，改 repo 裡的設定也會即時套用。
+`~/.config/herdr-app/` 的手寫設定透過 symlink 指向 repo，包括 `settings.json`、`keys.json`、`themes/catppuccin-mocha.json`、`layouts/peanu.json`，以及 `mods/todo/`、`mods/my-picker/`、`mods/wallpaper/` 三個 mod 目錄。App 寫入這些設定時會沿著 symlink 寫回 repo。App 只監看 `~/.config/herdr-app/` 本身，直接改 repo 裡的檔案要等 5–10 秒才會套用；改完 `touch -h` 對應的 symlink 就會立刻生效。
 
 - `keys.json`：以 App 預設快捷鍵為底，改掉會撞到 nvim fzf-lua 的 F 鍵：重新命名 tab／space 改用 `cmd-r`／`cmd-shift-r`。App 只會替沒改過的 `keys.json` 換上新版預設，這份改過就整份歸自己管，App 更新新增的快捷鍵要看 update notes 手動補上。
 
@@ -127,7 +127,8 @@ bbd
 - desktop-notifications mod 沒有授權條款，不收進 repo，由 `setup.sh` 從 [benjaminsicard/herdr-mods](https://github.com/benjaminsicard/herdr-mods) 下載安裝。通知走 `terminal-notifier`。
 - `mods/todo/` 是自己維護的待辦面板，源自 [Lakris2407/herdr-mods](https://github.com/Lakris2407/herdr-mods/tree/main/queue) 的 Queue mod，不追上游更新。待辦和貼上的截圖分別存在 Herdr App 設定目錄下的 `todo.json` 和 `todo-files/`。
 - `mods/my-picker/` 從內建的 Go to picker（`cmd-p`）複製而來，拿掉「沒有 agent 的 space 摺疊進 earlier」的行為，每個 space 依 sidebar 順序列出全部 tab。內建 picker 更新時不會自動跟進，`mod.json` 的 `cloned_from` 記著複製時的版本。
-- `layouts/peanu.json` 的背景是 `backgrounds/frost.jpg`：從桌布壓暗產生，不收進 repo。換桌布或新機器時重新產生：`magick <桌布> -resize 2400x2400^ -fill '#181825' -colorize 87% -quality 90 ~/.config/herdr-app/backgrounds/frost.jpg`。App 會快取同名圖片，覆寫後要重開 herdr-app 才會換上。
+- `layouts/peanu.json` 的背景圖放在 `~/.config/herdr-app/backgrounds/`：從桌布壓暗產生，不收進 repo。`-colorize` 是壓暗程度，數字越小越亮，檔名對應 `frost.jpg`（87）、`frost-75.jpg`（75）。換桌布或新機器時以桌布原尺寸重新產生，例如：`magick <桌布> -fill '#181825' -colorize 75% -quality 90 ~/.config/herdr-app/backgrounds/frost-75.jpg`。App 會快取同名圖片，覆寫後要重開 herdr-app 才會換上。
+- `mods/wallpaper/` 從命令面板的「Wallpaper」打開，列出 `backgrounds/` 裡的所有圖片，點一張就改寫目前 layout 的根背景並 `touch -h` layout 的 symlink 立即套用。新圖放進資料夾即可，不用改設定。
 - mod 目錄整個 symlink 進 App，App 每次會重寫的 `gpui-kit.d.ts` 由 `.gitignore` 排除；`jsconfig.json` 只在第一次產生，之後歸 repo 管。
 
 ## 手機遠端操作（Collie）

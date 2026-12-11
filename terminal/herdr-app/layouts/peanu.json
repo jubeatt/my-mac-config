@@ -165,6 +165,19 @@
               }
             },
             {
+              "id": "wallpaper-button",
+              "type": "block",
+              "content": {
+                "mod": "wallpaper",
+                "props": {
+                  "button": true
+                }
+              },
+              "size": {
+                "px": 92
+              }
+            },
+            {
               "id": "todo-button",
               "type": "block",
               "content": {

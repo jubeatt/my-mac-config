@@ -1,0 +1,13 @@
+{
+  "place": "none",
+  "title": "Wallpaper",
+  "overlay": { "kind": "dialog", "width": 600, "height": 320 },
+  "palette": [
+    {
+      "title": "Wallpaper",
+      "command": "mod.open",
+      "args": { "name": "wallpaper" },
+      "words": "background image frost"
+    }
+  ]
+}
