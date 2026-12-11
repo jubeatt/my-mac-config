@@ -100,14 +100,20 @@ require("mason-lspconfig").setup({
 -- jdtls's launcher accepts Java 21, but its bundled Eclipse plugins require 25.
 local java25_home = vim.trim(vim.fn.system({ "/usr/libexec/java_home", "-v", "25" }))
 
--- mason-lspconfig doesn't know this package, so ensure_installed can't cover it.
+-- mason-lspconfig only knows LSP servers, so ensure_installed can't cover these.
 local mason_registry = require("mason-registry")
-if not mason_registry.is_installed("vscode-spring-boot-tools") then
-  mason_registry.refresh(function()
-    mason_registry.get_package("vscode-spring-boot-tools"):install():once("closed", vim.schedule_wrap(function()
-      vim.notify("Spring Boot LS installed, restart Neovim to enable it")
-    end))
-  end)
+local mason_packages = {
+  ["vscode-spring-boot-tools"] = "Spring Boot LS installed, restart Neovim to enable it",
+  ["palantir-java-format"] = "palantir-java-format installed",
+}
+for name, installed_message in pairs(mason_packages) do
+  if not mason_registry.is_installed(name) then
+    mason_registry.refresh(function()
+      mason_registry.get_package(name):install():once("closed", vim.schedule_wrap(function()
+        vim.notify(installed_message)
+      end))
+    end)
+  end
 end
 
 local jdtls_root_markers = {
