@@ -43,18 +43,19 @@ require("codediff").setup({
 vim.api.nvim_create_autocmd("User", {
   pattern = "CodeDiffOpen",
   callback = function(event)
-    if event.data.mode ~= "history" then
+    local mode = event.data.mode
+    if mode ~= "history" and mode ~= "explorer" then
       return
     end
     local tabpage = event.data.tabpage
-    -- codediff only binds toggle_explorer in explorer mode; the history toggle lives in its internal ui modules.
+    -- codediff's built-in toggle never focuses the panel and has no history-mode binding, so drive its internal ui modules directly.
     require("codediff").set_keymap(tabpage, "n", "<leader>e", function()
-      local history = require("codediff.ui.lifecycle").get_panel_view(tabpage)
-      require("codediff.ui.history").toggle_visibility(history)
-      if not history.is_hidden then
-        vim.api.nvim_set_current_win(history.winid)
+      local panel = require("codediff.ui.lifecycle").get_panel_view(tabpage)
+      require("codediff.ui." .. mode).toggle_visibility(panel)
+      if not panel.is_hidden then
+        vim.api.nvim_set_current_win(panel.winid)
       end
-    end, { desc = "Toggle history panel" })
+    end, { desc = "Toggle " .. mode .. " panel" })
   end,
 })
 vim.keymap.set("n", "<leader>gd", "<cmd>CodeDiff --inline<cr>", { desc = "Open git diff view" })
