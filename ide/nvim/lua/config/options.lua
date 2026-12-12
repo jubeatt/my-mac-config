@@ -30,6 +30,7 @@ if vim.o.shadafile == "" then
 end
 
 vim.o.foldlevel = 99
+vim.opt.foldopen:remove("hor")
 
 vim.o.ignorecase = true
 vim.o.smartcase = true
