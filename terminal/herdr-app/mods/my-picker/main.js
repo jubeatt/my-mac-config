@@ -1,5 +1,6 @@
 // Go to a tab. Drops from the Terminals layout's space chip (popup, at: "top"). Every space
-// is listed in sidebar order with all its tabs. Type to filter, ↑/↓ and Enter to go, ctrl+d to close
+// is listed in sidebar order with all its tabs. Type to filter, ↑/↓ and Enter to go, →/← to jump
+// to the next/previous space, ctrl+d to close
 // a tab, Esc to leave. Last rows: new work (a tab here, a space on this
 // computer or on each connected machine).
 
@@ -349,7 +350,24 @@ export default class Picker extends View {
       .on_key_down((e, cx) => {
         const k = e.key
         if (k === "escape") return this.close()
-        if (k === "down") this.at = (this.at + 1) % pickable.length
+        if (k === "right" || k === "left") {
+          const starts = pickable
+            .map((r, i) => i)
+            .filter(
+              (i) =>
+                pickable[i].kind === "ctx" &&
+                pickable[i - 1]?.w !== pickable[i].w,
+            )
+          if (!starts.length) return
+          const current =
+            sel?.kind === "ctx"
+              ? starts.findLast((i) => i <= this.at)
+              : pickable.length
+          this.at =
+            k === "right"
+              ? (starts.find((i) => i > this.at) ?? starts[0])
+              : (starts.findLast((i) => i < current) ?? starts.at(-1))
+        } else if (k === "down") this.at = (this.at + 1) % pickable.length
         else if (k === "up")
           this.at = (this.at + pickable.length - 1) % pickable.length
         else if (k === "d" && e.modifiers.control) {
