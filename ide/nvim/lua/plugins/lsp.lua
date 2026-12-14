@@ -141,6 +141,11 @@ vim.api.nvim_create_autocmd("FileType", {
           -- The default "interactive" asks through a prompt Neovim never shows, so pom.xml changes were never applied.
           configuration = { updateBuildConfiguration = "automatic" },
           maven = { downloadSources = true },
+          inlayHints = {
+            parameterNames = { enabled = "all" },
+            variableTypes = { enabled = true },
+            parameterTypes = { enabled = true },
+          },
         },
       },
     }, nil, { bufnr = ev.buf })
@@ -238,6 +243,11 @@ vim.keymap.set("n", "<leader>cl", function()
   vim.notify(#names > 0 and table.concat(names, ", ") or "No LSP attached", vim.log.levels.INFO)
 end, { desc = "Show attached LSP clients" })
 vim.keymap.set("n", "<leader>cL", "<cmd>checkhealth vim.lsp<cr>", { desc = "LSP health report" })
+vim.keymap.set("n", "<leader>ci", function()
+  local enabled = not vim.lsp.inlay_hint.is_enabled()
+  vim.lsp.inlay_hint.enable(enabled)
+  vim.notify(("Inlay hints %s"):format(enabled and "on" or "off"))
+end, { desc = "Toggle inlay hints" })
 
 local references_origin = ""
 
@@ -335,10 +345,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     )
 
     local client = vim.lsp.get_client_by_id(ev.data.client_id)
-
-    vim.keymap.set("n", "<leader>ci", function()
-      vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf }), { bufnr = ev.buf })
-    end, { buffer = ev.buf, desc = "Toggle inlay hints" })
 
     if client and client:supports_method("textDocument/documentHighlight", ev.buf) then
       local group = vim.api.nvim_create_augroup("lsp-document-highlight", { clear = false })
