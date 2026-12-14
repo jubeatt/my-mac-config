@@ -31,6 +31,7 @@ flash.setup({
 })
 vim.keymap.set({ "n", "x", "o" }, "s", flash.jump, { desc = "Flash jump" })
 vim.keymap.set({ "n", "x", "o" }, "S", flash.treesitter, { desc = "Flash treesitter selection" })
+vim.keymap.set("o", "r", flash.remote, { desc = "Flash remote" })
 
 -- gs prefix because Flash owns s.
 require("mini.surround").setup({
