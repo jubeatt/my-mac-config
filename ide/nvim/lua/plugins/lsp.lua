@@ -152,18 +152,9 @@ require("spring_boot").setup({
   -- Otherwise the server starts an embedded web server and announces its port on every launch.
   jvm_args = { "-Dspring.main.web-application-type=NONE" },
 })
-
--- Neovim 0.12 tracks one inlay-hint version per buffer, not per client, so jdtls's stale hints
--- get drawn after spring-boot's empty reply and crash the decoration provider with an out-of-range col.
-vim.api.nvim_create_autocmd("LspAttach", {
-  group = vim.api.nvim_create_augroup("spring-boot-no-inlay-hints", { clear = true }),
-  callback = function(ev)
-    local client = vim.lsp.get_client_by_id(ev.data.client_id)
-    if client and client.name == "spring-boot" then
-      client.server_capabilities.inlayHintProvider = nil
-    end
-  end,
-})
+-- nvim-jdtls's handler answers nil for commands without a result, which Neovim 0.13 rejects;
+-- spring-boot.nvim's handler sends vim.NIL instead.
+vim.lsp.handlers["workspace/executeClientCommand"] = require("spring_boot").execute_client_command
 
 -- Like IntelliJ's Maven reload: fetch newer SNAPSHOTs, then have jdtls re-read the classpath.
 vim.api.nvim_create_user_command("JavaUpdateProject", function()
