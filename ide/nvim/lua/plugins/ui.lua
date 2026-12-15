@@ -48,7 +48,7 @@ mini_icons.setup()
 mini_icons.mock_nvim_web_devicons()
 
 require("lualine").setup({
-  options = { theme = "catppuccin-nvim" },
+  options = { theme = "catppuccin-nvim", globalstatus = true },
   sections = {
     lualine_a = {
       {
