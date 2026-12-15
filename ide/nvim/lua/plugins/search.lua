@@ -8,6 +8,14 @@ fzf.setup({
   winopts = {
     preview = { layout = "vertical", vertical = "down:45%" },
   },
+  actions = {
+    files = {
+      true,
+      ["ctrl-o"] = function(selected, opts)
+        fzf.actions.vimcmd_entry("botright split", selected, opts, true)
+      end,
+    },
+  },
   files = {
     -- Parse file:line queries and jump to the requested line.
     line_query = true,
