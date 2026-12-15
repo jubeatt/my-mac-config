@@ -7,6 +7,11 @@ vim.pack.add({
 local bufremove = require("mini.bufremove")
 bufremove.setup()
 vim.keymap.set("n", "<leader>d", bufremove.delete, { desc = "Delete buffer" })
+vim.keymap.set("n", "<C-w>q", function()
+  local is_file = vim.bo.buftype == ""
+  local shown_elsewhere = #vim.fn.win_findbuf(vim.api.nvim_get_current_buf()) > 1
+  return is_file and not shown_elsewhere and "<cmd>bdelete<cr>" or "<C-w>q"
+end, { expr = true, desc = "Close window and its buffer" })
 vim.keymap.set("n", "<leader>D", function()
   local current = vim.api.nvim_get_current_buf()
   for _, buf in ipairs(vim.fn.getbufinfo({ buflisted = 1 })) do
