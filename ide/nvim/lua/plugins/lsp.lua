@@ -141,6 +141,7 @@ vim.api.nvim_create_autocmd("FileType", {
           -- The default "interactive" asks through a prompt Neovim never shows, so pom.xml changes were never applied.
           configuration = { updateBuildConfiguration = "automatic" },
           maven = { downloadSources = true },
+          completion = { postfix = { enabled = false } },
           inlayHints = {
             parameterNames = { enabled = "all" },
             variableTypes = { enabled = true },
