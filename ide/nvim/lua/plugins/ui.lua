@@ -28,8 +28,11 @@ require("catppuccin").setup({
   custom_highlights = function(colors)
     return {
       ModeMsg = { style = {} },
-      CursorLine = { bg = blend(colors.lavender, colors.base, 0.22) },
+      CursorLine = { bg = blend(colors.lavender, colors.base, 0.32) },
       CursorLineNr = { fg = colors.lavender },
+      LspReferenceText = { sp = colors.lavender, style = { "underline" } },
+      LspReferenceRead = { sp = colors.lavender, style = { "underline" } },
+      LspReferenceWrite = { sp = colors.lavender, style = { "underline" } },
       LineNr = { fg = colors.overlay1 },
       NvimTreeGitDirty = { fg = colors.green },
       NvimTreeGitStaged = { fg = colors.green },
