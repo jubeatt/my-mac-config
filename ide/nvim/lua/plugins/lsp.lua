@@ -93,7 +93,7 @@ require("lazydev").setup()
 require("mason").setup()
 -- Installed servers are enabled automatically, except jdtls, which nvim-jdtls starts below.
 require("mason-lspconfig").setup({
-  ensure_installed = { "tailwindcss", "lua_ls", "jsonls", "cssls", "html", "pyright", "ruff", "bashls", "yamlls", "jdtls", "lemminx" },
+  ensure_installed = { "tailwindcss", "lua_ls", "jsonls", "cssls", "html", "pyright", "ruff", "bashls", "yamlls", "jdtls", "lemminx", "marksman" },
   automatic_enable = { exclude = { "jdtls" } },
 })
 
