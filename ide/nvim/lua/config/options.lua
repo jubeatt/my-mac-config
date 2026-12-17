@@ -7,6 +7,7 @@ vim.g.loaded_netrwPlugin = 1
 
 vim.o.clipboard = "unnamed"
 vim.o.wrap = false
+vim.o.sidescrolloff = 8
 vim.o.splitright = true
 vim.o.splitbelow = true
 
