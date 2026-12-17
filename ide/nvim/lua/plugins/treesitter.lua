@@ -45,8 +45,6 @@ vim.api.nvim_create_autocmd("FileType", {
     if lang and vim.tbl_contains(parsers, lang) and vim.treesitter.language.add(lang) then
       vim.treesitter.start(ev.buf, lang)
       vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-      vim.wo[0][0].foldmethod = "expr"
-      vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
     end
   end,
 })
