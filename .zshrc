@@ -135,7 +135,7 @@ alias vs="code"
 alias n="nvim"
 
 # Herdr.app terminals report 0 pixels in TIOCGWINSZ, so query the cell size for snacks.nvim images.
-if [[ -n "$HC_TERMINAL_ID" && -t 0 ]]; then
+if [[ -n "$HC_TERMINAL_ID" && -z "$NVIM" && -t 0 ]]; then
   printf '\e[16t'
   if read -rs -t 0.5 -d t herdr_cell_reply && [[ "$herdr_cell_reply" =~ '6;([0-9]+);([0-9]+)$' ]]; then
     export HERDR_CELL_SIZE="${match[2]}x${match[1]}"
