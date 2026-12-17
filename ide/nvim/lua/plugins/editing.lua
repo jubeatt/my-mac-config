@@ -26,12 +26,16 @@ require("todo-comments").setup()
 
 local flash = require("flash")
 flash.setup({
-  -- Keep native f / t motions.
-  modes = { char = { enabled = false } },
+  modes = {
+    -- Keep native f / t motions.
+    char = { enabled = false },
+    -- Without motion, restore only applies to jumps into another window.
+    treesitter_search = { remote_op = { restore = true, motion = true } },
+  },
 })
 vim.keymap.set({ "n", "x", "o" }, "s", flash.jump, { desc = "Flash jump" })
 vim.keymap.set({ "n", "x", "o" }, "S", flash.treesitter, { desc = "Flash treesitter selection" })
-vim.keymap.set("o", "r", flash.remote, { desc = "Flash remote" })
+vim.keymap.set("o", "R", flash.treesitter_search, { desc = "Flash treesitter search" })
 
 -- gs prefix because Flash owns s.
 require("mini.surround").setup({
