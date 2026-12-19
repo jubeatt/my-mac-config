@@ -73,6 +73,8 @@ cask "font-jetbrains-mono-nerd-font"
 cask "fork"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# Speech to text application
+cask "handy"
 # Desktop app for terminals and coding agents
 cask "herdr-app"
 # Utility to hide menu bar items
@@ -85,5 +87,7 @@ cask "tailscale-app"
 cask "temurin@21"
 # JDK from the Eclipse Foundation (Adoptium)
 cask "temurin@25"
+# AI voice dictation that turns speech into polished text
+cask "typeless"
 # Open-source code editor
 cask "visual-studio-code"
