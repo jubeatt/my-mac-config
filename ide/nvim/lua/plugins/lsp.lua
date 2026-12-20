@@ -10,6 +10,7 @@ vim.pack.add({
 
 vim.diagnostic.config({
   severity_sort = true,
+  virtual_text = true,
   jump = {
     on_jump = function(diagnostic, bufnr)
       if diagnostic then
