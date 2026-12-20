@@ -40,6 +40,7 @@ vim.keymap.set("n", "<leader>fd", function()
     fd_opts = "--color=never --type f --type l --max-depth 1",
   })
 end, { desc = "Find files in current directory" })
+vim.keymap.set("n", "<leader>:", "<cmd>FzfLua commands<cr>", { desc = "Find commands" })
 vim.keymap.set("n", "<leader>xx", "<cmd>FzfLua diagnostics_workspace<cr>", { desc = "Workspace diagnostics" })
 vim.keymap.set("n", "<leader>xd", "<cmd>FzfLua diagnostics_document<cr>", { desc = "Document diagnostics" })
 
