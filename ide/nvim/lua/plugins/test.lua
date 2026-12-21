@@ -4,12 +4,17 @@ vim.pack.add({ "https://github.com/vim-test/vim-test" })
 -- could be a running dev server, so pin test runs to terminal 99 (99<C-\> toggles it).
 vim.g["test#custom_strategies"] = {
   toggleterm_test = function(cmd)
+    -- Backend repos commit mvnw without the executable bit, so `./mvnw` fails.
+    cmd = cmd:gsub("%./mvnw", "sh %0", 1)
+    -- A reused terminal keeps its old directory, while vim-test expects the project root.
+    cmd = ("cd %s && %s"):format(vim.fn.shellescape(vim.fn.getcwd()), cmd)
     require("toggleterm").exec(cmd, 99, nil, nil, nil, "test")
   end,
 }
 vim.g["test#strategy"] = "toggleterm_test"
--- Backend repos commit mvnw without the executable bit, so `./mvnw` fails.
-vim.g["test#java#maventest#executable"] = "sh mvnw"
+-- vim-test has no root markers for Java, so after/autoload/test/java.vim adds them.
+-- Autoloading stops at the plugin's own java.vim, so load every match explicitly.
+vim.cmd.runtime({ "autoload/test/java.vim", bang = true })
 -- Playwright claims every *.test / *.spec file once @playwright/test is in
 -- package.json, so limit it to e2e/ or playwright/ folders and leave the rest to Vitest / Jest.
 vim.g["test#javascript#playwright#file_pattern"] = [[\v(^|/)(e2e|playwright)/.*(spec|test)\.(js|jsx|ts|tsx)$]]

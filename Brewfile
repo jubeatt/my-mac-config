@@ -28,6 +28,8 @@ brew "herdr"
 brew "imagemagick"
 # Simple terminal UI for git commands
 brew "lazygit"
+# Java-based project management
+brew "maven"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # SSL/TLS VPN implementing OSI layer 2 or 3 secure network extension
