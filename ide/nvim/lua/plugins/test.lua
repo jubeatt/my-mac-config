@@ -6,9 +6,17 @@ vim.g["test#custom_strategies"] = {
   toggleterm_test = function(cmd)
     -- Backend repos commit mvnw without the executable bit, so `./mvnw` fails.
     cmd = cmd:gsub("%./mvnw", "sh %0", 1)
-    -- A reused terminal keeps its old directory, while vim-test expects the project root.
-    cmd = ("cd %s && %s"):format(vim.fn.shellescape(vim.fn.getcwd()), cmd)
-    require("toggleterm").exec(cmd, 99, nil, nil, nil, "test")
+    local previous = require("toggleterm.terminal").get(99, true)
+    if previous then
+      -- The old shell exits after the new terminal opens, and closing it then steals the focus.
+      previous.close_on_exit = false
+      previous:shutdown()
+    end
+    require("toggleterm").exec(cmd, 99, nil, vim.fn.getcwd(), nil, "test", false)
+    -- toggleterm schedules its own startinsert, so stopinsert has to be queued after it.
+    vim.schedule(function()
+      vim.cmd.stopinsert()
+    end)
   end,
 }
 vim.g["test#strategy"] = "toggleterm_test"
