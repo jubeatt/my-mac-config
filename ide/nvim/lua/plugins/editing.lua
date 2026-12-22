@@ -1,5 +1,5 @@
--- vim-abolish's own cr reads the next key itself, which hides it from which-key; the
--- which-key spec below maps each coercion instead. Set before vim.pack.add() loads the plugin.
+-- Must be set before vim.pack.add() loads vim-abolish. Its own cr reads the next key itself,
+-- hiding it from which-key, so the which-key spec below maps each coercion instead.
 vim.g.abolish_no_mappings = 1
 
 vim.pack.add({
@@ -37,7 +37,6 @@ vim.keymap.set({ "n", "x", "o" }, "s", flash.jump, { desc = "Flash jump" })
 vim.keymap.set({ "n", "x", "o" }, "S", flash.treesitter, { desc = "Flash treesitter selection" })
 vim.keymap.set("o", "R", flash.treesitter_search, { desc = "Flash treesitter search" })
 
--- gs prefix because Flash owns s.
 require("mini.surround").setup({
   mappings = {
     add = "gsa",

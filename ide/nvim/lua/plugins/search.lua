@@ -16,18 +16,13 @@ fzf.setup({
       end,
     },
   },
-  files = {
-    -- Parse file:line queries and jump to the requested line.
-    line_query = true,
-  },
+  files = { line_query = true },
   oldfiles = { include_current_session = true },
   grep = {
     hidden = true,
-    -- Unlike `files`, grep's default rg_opts doesn't exclude .git, so `--hidden` would search it.
+    -- Unlike files, grep's default rg_opts doesn't exclude .git.
     rg_opts = [[-g "!.git" ]] .. require("fzf-lua.defaults").defaults.grep.rg_opts,
   },
-  -- Previewing resolves each action, which vtsls rejects for disabled refactors.
-  lsp = { code_actions = { previewer = false } },
 })
 fzf.register_ui_select()
 vim.keymap.set("n", "<leader>ff", "<cmd>FzfLua files<cr>", { desc = "Find files" })
@@ -46,7 +41,7 @@ vim.keymap.set("n", "<leader>xd", "<cmd>FzfLua diagnostics_document<cr>", { desc
 
 local grug_far = require("grug-far")
 grug_far.setup({
-  -- Keep arrow keys as plain movement instead of opening each result on the left.
+  -- Free the arrow keys for plain movement.
   keymaps = { openNextLocation = false, openPrevLocation = false },
 })
 vim.keymap.set("n", "<leader>sr", function()

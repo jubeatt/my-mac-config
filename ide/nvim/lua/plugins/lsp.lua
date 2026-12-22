@@ -93,7 +93,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 require("lazydev").setup()
 
 require("mason").setup()
--- Installed servers are enabled automatically, except jdtls, which nvim-jdtls starts below.
+-- nvim-jdtls starts jdtls below.
 require("mason-lspconfig").setup({
   ensure_installed = { "tailwindcss", "lua_ls", "jsonls", "cssls", "html", "pyright", "ruff", "bashls", "yamlls", "jdtls", "lemminx", "marksman" },
   automatic_enable = { exclude = { "jdtls" } },
@@ -158,14 +158,12 @@ vim.api.nvim_create_autocmd("FileType", {
 
 require("spring_boot").setup({
   java_cmd = vim.fs.joinpath(java25_home, "bin/java"),
-  -- Otherwise the server starts an embedded web server and announces its port on every launch.
   jvm_args = { "-Dspring.main.web-application-type=NONE" },
 })
 -- nvim-jdtls's handler answers nil for commands without a result, which Neovim 0.13 rejects;
 -- spring-boot.nvim's handler sends vim.NIL instead.
 vim.lsp.handlers["workspace/executeClientCommand"] = require("spring_boot").execute_client_command
 
--- Like IntelliJ's Maven reload: fetch newer SNAPSHOTs, then have jdtls re-read the classpath.
 vim.api.nvim_create_user_command("JavaUpdateProject", function()
   local bufnr = vim.api.nvim_get_current_buf()
   local client = vim.lsp.get_clients({ bufnr = bufnr, name = "jdtls" })[1]
@@ -197,8 +195,7 @@ vim.api.nvim_create_user_command("JavaUpdateProject", function()
   )
 end, { desc = "Update Maven dependencies and reload the jdtls project" })
 
--- Pyright infers the Python version from `python3` on PATH (macOS ships 3.9) unless the
--- project venv is active, so point it at the project's .venv when there is one.
+-- Pyright ignores an inactive .venv and falls back to `python3` on PATH.
 -- Mutate settings in place: the client already holds this table when before_init runs.
 vim.lsp.config("pyright", {
   before_init = function(_, config)
@@ -210,7 +207,6 @@ vim.lsp.config("pyright", {
   end,
 })
 
--- TypeScript 7's native LSP.
 vim.lsp.config("tsc", {
   on_init = function(client)
     -- TS7 handles folder renames but advertises only file-extension filters.
@@ -226,10 +222,9 @@ vim.lsp.enable("tsc")
 
 vim.lsp.enable("biome")
 
--- Oxlint's root_dir reports nil when no config is found; workspace_required keeps the server
--- from starting anyway. Oxfmt needs no LSP: conform formats on save.
--- Oxlint honors run = "onSave" only in push mode, which it falls back to when the client lacks
--- workspace diagnostic refresh support (oxc-project/oxc#31566).
+-- workspace_required stops oxlint from starting when root_dir finds no config.
+-- Oxlint honors run = "onSave" only in push mode, which it uses only when the client lacks
+-- workspace diagnostics support (oxc-project/oxc#31566).
 local oxlint_before_init = vim.lsp.config.oxlint.before_init
 vim.lsp.config("oxlint", {
   workspace_required = true,
@@ -253,7 +248,6 @@ vim.lsp.config("ast_grep", {
 })
 vim.lsp.enable("ast_grep")
 
--- Global rather than in LspAttach, so they still work when no server attached.
 vim.keymap.set("n", "<leader>cl", function()
   local names = vim.tbl_map(function(client)
     return client.name
@@ -286,8 +280,7 @@ trouble.setup({
     },
   },
   modes = {
-    -- Keep the symbol gd / grr was invoked on; `r` still refreshes manually.
-    -- gd / grr print their own one-line warning on no results.
+    -- trouble_lsp() prints its own warning; auto_refresh would follow the cursor to other symbols.
     lsp_definitions = { auto_refresh = false, warn_no_results = false },
     lsp_references = {
       auto_refresh = false,
@@ -306,8 +299,7 @@ trouble.setup({
   },
 })
 
--- Open a Trouble LSP view; on no results, show a one-line warning instead of
--- Trouble's two-line one, which triggers a hit-enter prompt.
+-- Trouble's own no-results warning takes two lines and triggers a hit-enter prompt.
 local function trouble_lsp(mode, empty_msg)
   local view = trouble.open(mode)
   if view then
@@ -329,7 +321,6 @@ end
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
   callback = function(ev)
-    -- Trouble jumps straight to a single definition and lists multiple ones like grr.
     vim.keymap.set("n", "gd", function()
       trouble_lsp("lsp_definitions", "No definition found")
     end, { buffer = ev.buf, desc = "Go to definition" })
@@ -341,14 +332,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
       references_origin = vim.fs.normalize(vim.api.nvim_buf_get_name(0))
       local view = trouble_lsp("lsp_references", "No references found")
       if view then
-        -- Trouble forces foldlevel=99 on its window; level 1 keeps the "References" header open but folds each file.
+        -- Level 1 keeps the "References" header open and folds each file.
         view:wait(function()
           view:fold_level({ level = 1 })
         end)
       end
     end, { buffer = ev.buf, desc = "References" })
     vim.keymap.set("n", "gO", "<cmd>FzfLua lsp_document_symbols<cr>", { buffer = ev.buf, desc = "Document symbols" })
-    -- Live variant re-queries the server on every keystroke, like VS Code's `#` symbol search.
     vim.keymap.set(
       "n",
       "<leader>fs",
@@ -384,8 +374,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 vim.api.nvim_create_autocmd("LspDetach", {
   group = vim.api.nvim_create_augroup("lsp-detach", { clear = true }),
   callback = function(ev)
-    -- Keep symbol highlighting while another client (e.g. tsc) still provides it.
-    -- The detaching client is still listed while LspDetach runs, so skip it by id.
+    -- The detaching client is still listed while LspDetach runs.
     for _, other in ipairs(vim.lsp.get_clients({ bufnr = ev.buf, method = "textDocument/documentHighlight" })) do
       if other.id ~= ev.data.client_id then
         return

@@ -27,7 +27,6 @@ vim.keymap.set("n", "<leader>fn", function()
   vim.fn.setreg("+", vim.fn.expand("%:t"))
 end, { desc = "Copy file name" })
 
--- autoread only checks on focus or buffer events, so edits from other tools can go unnoticed.
 vim.keymap.set("n", "<leader>fR", "<cmd>checktime<cr>", { desc = "Reload files changed on disk" })
 
 local function system_open(path)

@@ -2,8 +2,8 @@ require("config.options")
 require("config.keymaps")
 require("config.autocmds")
 
--- Each module adds its own plugins with vim.pack.add(), so later modules can rely on
--- earlier ones: ui sets up mini.icons and which-key for everything after it.
+-- Order matters: later modules use which-key and mini.icons from ui, and format reads
+-- filetypes from the nvim-lspconfig configs that lsp adds.
 require("plugins.ui")
 require("plugins.image")
 require("plugins.treesitter")
@@ -16,6 +16,5 @@ require("plugins.terminal")
 require("plugins.test")
 require("plugins.lsp")
 require("plugins.lint")
--- Reads formatter filetypes from the nvim-lspconfig configs.
 require("plugins.format")
 require("plugins.completion")

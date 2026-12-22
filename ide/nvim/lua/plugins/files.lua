@@ -6,7 +6,7 @@ vim.pack.add({
 require("nvim-tree").setup({
   on_attach = function(bufnr)
     local api = require("nvim-tree.api")
-    api.config.mappings.default_on_attach(bufnr)
+    api.map.on_attach.default(bufnr)
     local opts = { buffer = bufnr, nowait = true, silent = true }
     vim.keymap.set("n", "[c", api.node.navigate.git.prev_skip_gitignored, vim.tbl_extend("force", opts, { desc = "nvim-tree: Prev Git" }))
     vim.keymap.set("n", "]c", api.node.navigate.git.next_skip_gitignored, vim.tbl_extend("force", opts, { desc = "nvim-tree: Next Git" }))
@@ -14,7 +14,6 @@ require("nvim-tree").setup({
   filters = { git_ignored = false },
   update_focused_file = { enable = true },
   view = { width = { min = 30, max = "24%" } },
-  -- `D` moves to the macOS Trash; the default `gio trash` isn't installed.
   trash = { cmd = "trash" },
   renderer = {
     highlight_git = "name",
@@ -42,7 +41,6 @@ require("nvim-tree").setup({
 })
 vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeFindFileToggle<cr>", { desc = "Toggle file explorer" })
 
--- Auto-save files touched by LSP workspace edits, including symbol renames.
 local file_operations = require("lsp-file-operations")
 file_operations.setup({
   auto_save = true,

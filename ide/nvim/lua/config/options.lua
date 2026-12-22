@@ -1,7 +1,7 @@
 -- Set before any <leader> mapping is defined.
 vim.g.mapleader = " "
 
--- nvim-tree replaces netrw; disable it before plugins load.
+-- Disabled before plugins load, so nvim-tree replaces netrw.
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
@@ -21,12 +21,9 @@ vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 
 vim.o.undofile = true
 
--- No swap files: fzf-lua opens buffers via the API, where a stale swap only
--- prints E325 with no recover/delete prompt.
 vim.o.swapfile = false
 
--- One ShaDa file per project, so jumps, recent files and marks stay within the
--- Git repo (or working directory) Neovim starts in. -i still picks its own file.
+-- One ShaDa file per Git repo (or cwd); -i still picks its own file.
 if vim.o.shadafile == "" then
   local cwd = vim.fn.getcwd()
   local root = vim.fs.root(cwd, ".git") or cwd
@@ -46,13 +43,10 @@ vim.o.tabstop = 2
 vim.o.shiftwidth = 2
 vim.o.expandtab = true
 
--- Ask to save instead of failing with E37, e.g. after grn edits other files.
 vim.o.confirm = true
 
--- Drives the CursorHold symbol highlighting.
 vim.o.updatetime = 250
 
--- Float backgrounds are barely darker than the editor's, so they blend in without a border.
 vim.o.winborder = "rounded"
 
 vim.o.tabclose = "uselast"

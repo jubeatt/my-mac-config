@@ -3,7 +3,6 @@ vim.pack.add({
   { src = "https://github.com/smart-splits-nvim/smart-splits.nvim", version = vim.version.range("3.*") },
 })
 
--- Keep windows when deleting buffers, so the split beside nvim-tree survives.
 local bufremove = require("mini.bufremove")
 bufremove.setup()
 vim.keymap.set("n", "<leader>d", bufremove.delete, { desc = "Delete buffer" })

@@ -4,7 +4,6 @@ vim.pack.add({
   { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
 })
 
--- The snippets source picks up friendly-snippets.
 require("blink.cmp").setup({
   keymap = {
     preset = "super-tab",
@@ -12,7 +11,6 @@ require("blink.cmp").setup({
   },
   completion = {
     documentation = { auto_show = true },
-    -- Don't append "()" on accept; functions are often passed, not called.
     accept = { auto_brackets = { enabled = false } },
   },
   signature = { enabled = true },

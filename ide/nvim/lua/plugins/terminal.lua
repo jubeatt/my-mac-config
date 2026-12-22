@@ -3,7 +3,6 @@ vim.pack.add({ "https://github.com/akinsho/toggleterm.nvim" })
 require("toggleterm").setup({
   open_mapping = [[<C-\>]],
   size = 10,
-  -- Same as insert mode's jk.
   on_create = function(term)
     vim.keymap.set("t", "jk", [[<C-\><C-n>]], { buffer = term.bufnr, desc = "Exit terminal mode" })
   end,

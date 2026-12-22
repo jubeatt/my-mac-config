@@ -48,7 +48,7 @@ vim.api.nvim_create_autocmd("User", {
       return
     end
     local tabpage = event.data.tabpage
-    -- codediff's built-in toggle never focuses the panel and has no history-mode binding, so drive its internal ui modules directly.
+    -- codediff has no toggle that also focuses the panel, nor any panel binding in history mode.
     require("codediff").set_keymap(tabpage, "n", "<leader>e", function()
       local panel = require("codediff.ui.lifecycle").get_panel_view(tabpage)
       require("codediff.ui." .. mode).toggle_visibility(panel)

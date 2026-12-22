@@ -45,7 +45,6 @@ require("catppuccin").setup({
 })
 vim.cmd.colorscheme("catppuccin")
 
--- Mocking nvim-web-devicons lets nvim-tree, lualine and fzf-lua pick up mini.icons.
 local mini_icons = require("mini.icons")
 mini_icons.setup()
 mini_icons.mock_nvim_web_devicons()
@@ -85,9 +84,7 @@ require("lualine").setup({
   },
 })
 
--- Plugin-specific entries are added next to each plugin's setup.
 require("which-key").setup({
-  -- The marks / registers plugins still open immediately.
   delay = function(ctx)
     return ctx.plugin and 0 or 500
   end,
@@ -100,10 +97,8 @@ require("which-key").setup({
     { "<leader>s", group = "Search", mode = { "n", "x" } },
     { "<leader>t", group = "Test" },
     { "<leader>x", group = "Diagnostics" },
-    -- Built-in LSP keymaps (grn, gra, grr, gri, grt…); gra also works in visual mode.
     { "gr", group = "LSP", mode = { "n", "x" } },
-    -- The nav preset lists ]( ]{ ]< [< which aren't Vim motions; the real
-    -- unmatched-bracket motions are [( [{ ]) ]}.
+    -- The nav preset lists ]( ]{ ]< [<, which aren't Vim motions.
     { "](", hidden = true },
     { "]{", hidden = true },
     { "]<", hidden = true },

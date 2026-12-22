@@ -19,7 +19,7 @@ local function check_spelling(bufnr)
     return
   end
   vim.api.nvim_buf_call(bufnr, function()
-    -- Search for project configuration from the file, even when cwd is elsewhere.
+    -- cspell looks for the project config from cwd.
     lint.try_lint(nil, { cwd = vim.fs.dirname(filename) })
   end)
 end

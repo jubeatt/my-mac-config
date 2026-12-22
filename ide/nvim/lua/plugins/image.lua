@@ -32,18 +32,17 @@ image_placement.update = function(self)
   return placement_update(self)
 end
 
+-- snacks sizes single-row inline images as width / height + 2 cells, which stretches square icons.
 local placement_state = image_placement.state
-if placement_state then
-  image_placement.state = function(self)
-    local state = placement_state(self)
-    if self.opts.inline and state.loc.height == 1 then
-      local terminal_size = Snacks.image.terminal.size()
-      local image_size = Snacks.image.util.dim(self.img.file)
-      local cell_ratio = terminal_size.cell_height / terminal_size.cell_width
-      state.loc.width = math.max(1, math.floor(image_size.width / image_size.height * cell_ratio + 0.5))
-    end
-    return state
+image_placement.state = function(self)
+  local state = placement_state(self)
+  if self.opts.inline and state.loc.height == 1 then
+    local terminal_size = Snacks.image.terminal.size()
+    local image_size = Snacks.image.util.dim(self.img.file)
+    local cell_ratio = terminal_size.cell_height / terminal_size.cell_width
+    state.loc.width = math.max(1, math.floor(image_size.width / image_size.height * cell_ratio + 0.5))
   end
+  return state
 end
 
 local function cache_svg(data)
@@ -62,7 +61,8 @@ local function cache_svg(data)
   return file
 end
 
--- Concealed data URIs still take wrapped rows, and snacks skips images on lines not fully visible.
+-- snacks skips svg+xml data URIs, and concealed ones still take wrapped rows, hiding the image
+-- once the float clips the line; link a cached file instead.
 local open_floating_preview = vim.lsp.util.open_floating_preview
 vim.lsp.util.open_floating_preview = function(contents, syntax, opts)
   contents = vim.tbl_map(function(line)
