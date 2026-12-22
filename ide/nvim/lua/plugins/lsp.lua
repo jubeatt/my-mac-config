@@ -144,6 +144,7 @@ vim.api.nvim_create_autocmd("FileType", {
           configuration = { updateBuildConfiguration = "automatic" },
           maven = { downloadSources = true },
           completion = { postfix = { enabled = false } },
+          signatureHelp = { enabled = true },
           inlayHints = {
             parameterNames = { enabled = "all" },
             variableTypes = { enabled = true },
