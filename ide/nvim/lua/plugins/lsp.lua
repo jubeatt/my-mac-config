@@ -203,7 +203,8 @@ vim.lsp.config("pyright", {
   before_init = function(_, config)
     local venv_python = config.root_dir and vim.fs.joinpath(config.root_dir, ".venv/bin/python")
     if venv_python and vim.uv.fs_stat(venv_python) then
-      config.settings.python.pythonPath = venv_python
+      local python = config.settings.python
+      config.settings.python = vim.tbl_extend("force", type(python) == "table" and python or {}, { pythonPath = venv_python })
     end
   end,
 })
@@ -226,7 +227,20 @@ vim.lsp.enable("biome")
 
 -- Oxlint's root_dir reports nil when no config is found; workspace_required keeps the server
 -- from starting anyway. Oxfmt needs no LSP: conform formats on save.
-vim.lsp.config("oxlint", { workspace_required = true })
+-- Oxlint honors run = "onSave" only in push mode, which it falls back to when the client lacks
+-- workspace diagnostic refresh support (oxc-project/oxc#31566).
+local oxlint_before_init = vim.lsp.config.oxlint.before_init
+vim.lsp.config("oxlint", {
+  workspace_required = true,
+  settings = { run = "onSave" },
+  before_init = function(init_params, config)
+    if oxlint_before_init then
+      oxlint_before_init(init_params, config)
+    end
+    init_params.capabilities = vim.deepcopy(init_params.capabilities)
+    init_params.capabilities.workspace.diagnostics = nil
+  end,
+})
 vim.lsp.enable("oxlint")
 
 vim.lsp.config("ast_grep", {
