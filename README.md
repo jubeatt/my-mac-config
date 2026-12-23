@@ -13,6 +13,8 @@
 ├── ai/
 │   ├── AGENTS.md        # Claude Code / Codex 共用的全域 rules
 │   └── claude/          # Claude Code 設定（settings、statusline、hooks）
+├── apps/
+│   └── runcat-neo/      # RunCat Neo 自訂跑者影格（手動在 App 內匯入）
 ├── docs/
 │   └── nvim.html        # Neovim 架構、選用取捨與日常操作說明
 ├── ide/
