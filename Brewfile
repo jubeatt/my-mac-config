@@ -83,6 +83,8 @@ cask "herdr-app"
 cask "hiddenbar"
 # Mouse utility to add gesture functions and smooth scrolling to 3rd party mice
 cask "mac-mouse-fix"
+# Menu bar system monitor using a running cat animation
+cask "runcat-neo"
 # Mesh VPN based on WireGuard
 cask "tailscale-app"
 # JDK from the Eclipse Foundation (Adoptium)
