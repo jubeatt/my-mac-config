@@ -1,5 +1,6 @@
 tap "aviator-co/tap"
 tap "ejoffe/tap"
+tap "mmathys/tap"
 # Spell checker for code
 brew "cspell"
 # Image format providing lossless and lossy compression for web images
@@ -83,6 +84,8 @@ cask "herdr-app"
 cask "hiddenbar"
 # Mouse utility to add gesture functions and smooth scrolling to 3rd party mice
 cask "mac-mouse-fix"
+# Instant space switching with Ctrl+arrow keys, minus the swoosh
+cask "mmathys/tap/noswoosh", trusted: true
 # Menu bar system monitor using a running cat animation
 cask "runcat-neo"
 # Mesh VPN based on WireGuard
