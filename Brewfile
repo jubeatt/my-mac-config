@@ -78,6 +78,8 @@ cask "fork"
 cask "ghostty"
 # Speech to text application
 cask "handy"
+# Chromium-based web browser
+cask "helium-browser"
 # Desktop app for terminals and coding agents
 cask "herdr-app"
 # Utility to hide menu bar items
