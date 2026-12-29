@@ -142,6 +142,7 @@ vim.api.nvim_create_autocmd("FileType", {
         java = {
           -- The default "interactive" asks through a prompt Neovim never shows, so pom.xml changes were never applied.
           configuration = { updateBuildConfiguration = "automatic" },
+          settings = { url = vim.fs.joinpath(vim.fn.stdpath("config"), "jdtls.prefs") },
           maven = { downloadSources = true },
           completion = { postfix = { enabled = false } },
           signatureHelp = { enabled = true },
