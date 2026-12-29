@@ -88,6 +88,8 @@ cask "hiddenbar"
 cask "mac-mouse-fix"
 # Instant space switching with Ctrl+arrow keys, minus the swoosh
 cask "mmathys/tap/noswoosh", trusted: true
+# Control your tools with a few keystrokes
+cask "raycast"
 # Menu bar system monitor using a running cat animation
 cask "runcat-neo"
 # Mesh VPN based on WireGuard
