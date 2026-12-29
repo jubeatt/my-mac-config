@@ -13,7 +13,7 @@ require("blink.cmp").setup({
     documentation = { auto_show = true },
     accept = { auto_brackets = { enabled = false } },
   },
-  signature = { enabled = true },
+  signature = { enabled = true, trigger = { enabled = false } },
   sources = {
     default = { "lsp", "snippets" },
     per_filetype = { lua = { inherit_defaults = true, "lazydev" } },
