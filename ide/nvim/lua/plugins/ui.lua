@@ -34,6 +34,7 @@ require("catppuccin").setup({
       LspReferenceRead = { sp = colors.lavender, style = { "underline" } },
       LspReferenceWrite = { sp = colors.lavender, style = { "underline" } },
       LineNr = { fg = colors.overlay1 },
+      LspInlayHint = { fg = colors.overlay2, style = { "italic" } },
       NvimTreeGitDirty = { fg = colors.green },
       NvimTreeGitStaged = { fg = colors.green },
       NvimTreeGitNew = { fg = colors.green },
