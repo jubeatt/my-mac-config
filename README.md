@@ -129,8 +129,8 @@ bbd
 - desktop-notifications mod 沒有授權條款，不收進 repo，由 `setup.sh` 從 [benjaminsicard/herdr-mods](https://github.com/benjaminsicard/herdr-mods) 下載安裝。通知走 `terminal-notifier`。
 - `mods/todo/` 是自己維護的待辦面板，源自 [Lakris2407/herdr-mods](https://github.com/Lakris2407/herdr-mods/tree/main/queue) 的 Queue mod，不追上游更新。待辦和貼上的截圖分別存在 Herdr App 設定目錄下的 `todo.json` 和 `todo-files/`。
 - `mods/my-picker/` 從內建的 Go to picker（`cmd-p`）複製而來，拿掉「沒有 agent 的 space 摺疊進 earlier」的行為，每個 space 依 sidebar 順序列出全部 tab。內建 picker 更新時不會自動跟進，`mod.json` 的 `cloned_from` 記著複製時的版本。
-- `layouts/peanu.json` 的背景圖放在 `~/.config/herdr-app/backgrounds/`：從桌布壓暗產生，不收進 repo。`-colorize` 是壓暗程度，數字越小越亮，檔名對應 `frost.jpg`（87）、`frost-75.jpg`（75）。換桌布或新機器時以桌布原尺寸重新產生，例如：`magick <桌布> -fill '#181825' -colorize 75% -quality 90 ~/.config/herdr-app/backgrounds/frost-75.jpg`。App 會快取同名圖片，覆寫後要重開 herdr-app 才會換上。
-- `mods/wallpaper/` 從命令面板的「Wallpaper」打開，列出 `backgrounds/` 裡的所有圖片，點一張就改寫目前 layout 的根背景並 `touch -h` layout 的 symlink 立即套用。新圖放進資料夾即可，不用改設定。
+- `layouts/peanu.json` 的背景圖放在 `~/.config/herdr-app/backgrounds/`，不收進 repo：`sources/` 是原圖，`recipes.json` 記每張輸出圖的原圖與參數（壓暗 `dim`、縮放 `zoom`、位置 `x`／`y`），輸出圖是照視窗比例裁切後以 `-fill '#181825' -colorize <dim>%` 壓暗的 JPEG。新機器上把這個資料夾整個搬過去即可。
+- `mods/wallpaper/` 從命令面板的「Wallpaper」或右上的 Wallpaper 按鈕打開，點一張就改寫目前 layout 的根背景並 `touch -h` layout 的 symlink 立即套用。`Add…`（`A`）或把圖片拖進對話框會進入編輯器：拖曳或方向鍵調位置、滑桿調壓暗與縮放，預覽框即時顯示裁切範圍與亮度，`Save` 才跑 `magick` 產圖。對有 recipe 的圖按 `Edit`（`E`、雙擊）可從原圖重新調整。`Delete`（`⌫`）要按兩次才會刪除，會刪掉輸出圖和它的 recipe；原圖沒有其他 recipe 使用時也一起刪掉。刪的若是目前的背景，會先換成相鄰的那張，所以最後一張不能刪。App 以路徑快取圖片，重新產出的圖會存成新檔名（`name.2.jpg`、`name.3.jpg`…）並刪掉舊檔，清單顯示時省略版本號。
 - mod 目錄整個 symlink 進 App，App 每次會重寫的 `gpui-kit.d.ts` 由 `.gitignore` 排除；`jsconfig.json` 只在第一次產生，之後歸 repo 管。
 
 ## 手機遠端操作（Collie）

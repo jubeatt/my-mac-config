@@ -1,7 +1,7 @@
 {
   "place": "none",
   "title": "Wallpaper",
-  "overlay": { "kind": "dialog", "width": 600, "height": 320 },
+  "overlay": { "kind": "dialog", "width": 760, "height": 560 },
   "palette": [
     {
       "title": "Wallpaper",
