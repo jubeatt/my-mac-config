@@ -45,6 +45,7 @@ const GAP = 12
 const TILE_WIDTH = 160 + 2 * 4 + 2 * 2
 const PREVIEW_MAX_HEIGHT = 360
 const NUDGE = 0.02
+const SLIDER_FAST = 10
 // Must match TAB_HEIGHT in the shipped sheet-tabs mod so the button lines up with Files and Changes.
 const TAB_ROW_HEIGHT = 35
 
@@ -127,12 +128,23 @@ function textButton(
     .child(label)
 }
 
-function sliderRow(label, value, state) {
+function sliderRow(label, value, state, focus) {
   const t = theme()
   return h_flex()
+    .track_focus(focus)
+    .on_mouse_down("left", (_e, cx) => {
+      focus.focus()
+      cx.notify()
+    })
     .gap(10)
     .items_center()
-    .child(div().w(64).text_size(12).text_color(t.muted).child(label))
+    .child(
+      div()
+        .w(64)
+        .text_size(12)
+        .text_color(focus.is_focused() ? t.accent : t.muted)
+        .child(label),
+    )
     .child(
       div()
         .flex_1()
@@ -187,9 +199,12 @@ export default class Wallpaper extends View {
       max: 300,
       value: DEFAULT_RECIPE.zoom * 100,
     })
-    this.dim.on("change", (_v, cx) => cx.notify())
-    this.zoom.on("change", (_v, cx) => cx.notify())
     this.handle = cx.focus_handle()
+    this.dimFocus = cx.focus_handle()
+    this.zoomFocus = cx.focus_handle()
+    this.focusOrder = [this.handle, this.dimFocus, this.zoomFocus]
+    this.dim.on("change", (_v, cx) => this.focusOn(this.dimFocus, cx))
+    this.zoom.on("change", (_v, cx) => this.focusOn(this.zoomFocus, cx))
     this.handle.focus()
     cx.spawn(async (cx) => {
       try {
@@ -263,7 +278,7 @@ export default class Wallpaper extends View {
     this.dim.set_value(recipe.dim)
     this.zoom.set_value(recipe.zoom * 100)
     this.editor = { ...entry, x: recipe.x, y: recipe.y }
-    cx.notify()
+    this.focusOn(this.handle, cx)
   }
 
   edit(path, cx) {
@@ -319,7 +334,7 @@ export default class Wallpaper extends View {
     const editor = this.editor
     this.editor = null
     this.drag = null
-    cx.notify()
+    this.focusOn(this.handle, cx)
     if (editor.fresh) cx.spawn(async () => removeFile(editor.source))
   }
 
@@ -341,6 +356,7 @@ export default class Wallpaper extends View {
       this.images = await listImages()
       this.editor = null
       this.drag = null
+      this.handle.focus()
       if (!replacing || this.current === replacing) this.select(image, cx)
     })
   }
@@ -364,6 +380,34 @@ export default class Wallpaper extends View {
   nudge(dx, dy, cx) {
     this.editor.x = clamp01(this.editor.x + dx)
     this.editor.y = clamp01(this.editor.y + dy)
+    cx.notify()
+  }
+
+  focusOn(handle, cx) {
+    handle.focus()
+    cx.notify()
+  }
+
+  cycleFocus(step, cx) {
+    const count = this.focusOrder.length
+    const at = Math.max(
+      0,
+      this.focusOrder.findIndex((h) => h.is_focused()),
+    )
+    this.focusOn(this.focusOrder[(at + step + count) % count], cx)
+  }
+
+  focusedSlider() {
+    if (this.dimFocus.is_focused()) return this.dim
+    if (this.zoomFocus.is_focused()) return this.zoom
+    return null
+  }
+
+  adjust(state, direction, cx) {
+    const value = Number(state.value()) + direction * state.step_value()
+    state.set_value(
+      Math.min(state.max_value(), Math.max(state.min_value(), value)),
+    )
     cx.notify()
   }
 
@@ -392,13 +436,19 @@ export default class Wallpaper extends View {
   }
 
   onEditorKey(e, cx) {
+    const slider = this.focusedSlider()
     const steps = {
       left: [-NUDGE, 0],
       right: [NUDGE, 0],
       up: [0, -NUDGE],
       down: [0, NUDGE],
     }
-    if (e.key in steps) this.nudge(...steps[e.key], cx)
+    const directions = { left: -1, right: 1 }
+    const scale = e.modifiers.shift ? SLIDER_FAST : 1
+    if (e.key === "tab") this.cycleFocus(e.modifiers.shift ? -1 : 1, cx)
+    else if (slider && e.key in directions)
+      this.adjust(slider, directions[e.key] * scale, cx)
+    else if (!slider && e.key in steps) this.nudge(...steps[e.key], cx)
     else if (e.key === "enter") this.saveEdit(cx)
     else if (e.key === "escape") this.cancelEdit(cx)
     else return
@@ -423,6 +473,7 @@ export default class Wallpaper extends View {
   }
 
   startDrag(e, cx) {
+    this.handle.focus()
     this.drag = { from: e.position, x: this.editor.x, y: this.editor.y }
     cx.stop_propagation()
   }
@@ -523,7 +574,9 @@ export default class Wallpaper extends View {
   renderEditorHeader() {
     return this.renderHeader(
       displayName(this.editor.image),
-      "Drag or ← → ↑ ↓ to move",
+      this.focusedSlider()
+        ? "← → to adjust, ⇧ for ×10 · Tab to switch"
+        : "Drag or ← → ↑ ↓ to move · Tab to switch",
       [
         textButton("cancel", "Cancel", (cx) => this.cancelEdit(cx), {
           disabled: this.busy,
@@ -635,12 +688,19 @@ export default class Wallpaper extends View {
                   .w(frame.width)
                   .h(frame.height)
                   .border(2)
-                  .border_color(t.accent)
+                  .border_color(this.handle.is_focused() ? t.accent : t.muted)
                   .bg(`${DIM_COLOR}${alphaHex(recipe.dim / 100)}`),
               ),
           ),
       )
-      .child(sliderRow("Dim", `${recipe.dim}%`, this.dim))
-      .child(sliderRow("Zoom", `${Math.round(recipe.zoom * 100)}%`, this.zoom))
+      .child(sliderRow("Dim", `${recipe.dim}%`, this.dim, this.dimFocus))
+      .child(
+        sliderRow(
+          "Zoom",
+          `${Math.round(recipe.zoom * 100)}%`,
+          this.zoom,
+          this.zoomFocus,
+        ),
+      )
   }
 }
