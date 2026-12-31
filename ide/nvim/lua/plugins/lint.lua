@@ -4,7 +4,7 @@ local lint = require("lint")
 for _, filetype in ipairs({
   "javascript", "javascriptreact", "typescript", "typescriptreact",
   "html", "css", "scss", "vue", "json", "jsonc", "yaml",
-  "markdown", "mdx", "text", "gitcommit", "lua", "python", "sh", "zsh",
+  "markdown", "mdx", "text", "gitcommit", "lua", "python", "java", "sh", "zsh",
 }) do
   lint.linters_by_ft[filetype] = { "cspell" }
 end
